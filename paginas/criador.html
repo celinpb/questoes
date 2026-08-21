@@ -5,110 +5,277 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Professor Criador — Banco de Questões</title>
   <link rel="stylesheet" href="../css/estilo.css" />
+  <style>
+    .editor-estrutura {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .editor-estrutura .campo { margin-bottom: 0; }
+    .alternativa-correta { background: var(--cor-sucesso-leve) !important; }
+    .secao-tipo { margin-top: 4px; }
+    .tag-codigo {
+      font-family: monospace;
+      background: #F1F5F9;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #475569;
+    }
+    @media (max-width: 768px) {
+      .editor-estrutura { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
 <div class="layout">
-
-  <!-- Sidebar -->
   <aside class="sidebar">
     <div class="sidebar-logo">
       <h2>Banco de Questões</h2>
       <span>Professor Criador</span>
     </div>
-
     <nav class="sidebar-nav">
-      <button class="nav-item ativo" onclick="mostrarSecao('painel')">
-        🏠 Painel
-      </button>
-      <button class="nav-item" onclick="mostrarSecao('minhas-questoes')">
-        📝 Minhas questões
-      </button>
-      <button class="nav-item" onclick="mostrarSecao('nova-questao')">
-        ➕ Nova questão
-      </button>
+      <button class="nav-item ativo" onclick="mostrarSecao('painel')">🏠 Painel</button>
+      <button class="nav-item" onclick="mostrarSecao('minhas-questoes')">📝 Minhas questões</button>
+      <button class="nav-item" onclick="iniciarEditor()">➕ Nova questão</button>
       <div class="nav-separador"></div>
       <button class="nav-item" onclick="mostrarSecao('notificacoes')">
         🔔 Notificações
         <span id="badge-notif" class="notif-badge escondido">0</span>
       </button>
     </nav>
-
     <div class="sidebar-rodape">
       <div class="usuario-info" id="info-usuario">Carregando...</div>
       <button class="btn-perigo" style="width:100%" onclick="sair()">Sair</button>
     </div>
   </aside>
 
-  <!-- Conteúdo -->
   <main class="conteudo">
 
-    <!-- ==================== PAINEL ==================== -->
+    <!-- PAINEL -->
     <section id="secao-painel">
       <h1 class="pagina-titulo">Olá! 👋</h1>
-      <p class="pagina-subtitulo">Acompanhe abaixo suas designações e o progresso das questões.</p>
+      <p class="pagina-subtitulo">Acompanhe suas designações e o progresso das questões.</p>
 
-      <div id="cards-resumo" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:16px; margin-bottom:24px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px">
         <div class="card" style="text-align:center">
-          <div style="font-size:28px; font-weight:700; color:#2563EB" id="total-designacoes">—</div>
-          <div style="font-size:13px; color:#64748B; margin-top:4px">Cursos designados</div>
+          <div style="font-size:28px;font-weight:700;color:#2563EB" id="total-designacoes">—</div>
+          <div style="font-size:13px;color:#64748B;margin-top:4px">Cursos designados</div>
         </div>
         <div class="card" style="text-align:center">
-          <div style="font-size:28px; font-weight:700; color:#D97706" id="total-rascunhos">—</div>
-          <div style="font-size:13px; color:#64748B; margin-top:4px">Rascunhos</div>
+          <div style="font-size:28px;font-weight:700;color:#D97706" id="total-rascunhos">—</div>
+          <div style="font-size:13px;color:#64748B;margin-top:4px">Rascunhos</div>
         </div>
         <div class="card" style="text-align:center">
-          <div style="font-size:28px; font-weight:700; color:#7C3AED" id="total-aguardando">—</div>
-          <div style="font-size:13px; color:#64748B; margin-top:4px">Aguardando avaliação</div>
+          <div style="font-size:28px;font-weight:700;color:#7C3AED" id="total-aguardando">—</div>
+          <div style="font-size:13px;color:#64748B;margin-top:4px">Aguardando avaliação</div>
         </div>
         <div class="card" style="text-align:center">
-          <div style="font-size:28px; font-weight:700; color:#16A34A" id="total-aprovadas">—</div>
-          <div style="font-size:13px; color:#64748B; margin-top:4px">Aprovadas</div>
+          <div style="font-size:28px;font-weight:700;color:#DC2626" id="total-correcao">—</div>
+          <div style="font-size:13px;color:#64748B;margin-top:4px">Em correção</div>
+        </div>
+        <div class="card" style="text-align:center">
+          <div style="font-size:28px;font-weight:700;color:#16A34A" id="total-aprovadas">—</div>
+          <div style="font-size:13px;color:#64748B;margin-top:4px">Aprovadas</div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-titulo">📋 Minhas designações</div>
-        <div id="lista-designacoes">
-          <p style="color:#94A3B8; font-size:14px">Carregando...</p>
+        <div id="lista-designacoes"><p style="color:#94A3B8;font-size:14px">Carregando...</p></div>
+      </div>
+
+      <!-- Questões devolvidas para correção (destaque) -->
+      <div id="card-correcao" class="escondido">
+        <div class="card" style="border-color:#FCA5A5">
+          <div class="card-titulo" style="color:#DC2626">⚠️ Questões devolvidas para correção</div>
+          <div id="lista-correcao"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== MINHAS QUESTÕES ==================== -->
+    <!-- MINHAS QUESTÕES -->
     <section id="secao-minhas-questoes" class="escondido">
       <h1 class="pagina-titulo">Minhas questões</h1>
-      <p class="pagina-subtitulo">Gerencie as questões que você criou.</p>
+      <p class="pagina-subtitulo">Gerencie todas as questões que você criou.</p>
+
+      <!-- Filtros -->
+      <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center">
+        <select id="filtro-status" onchange="carregarMinhasQuestoes()"
+          style="padding:8px 12px;border:1.5px solid #E2E8F0;border-radius:8px;font-size:14px;font-family:inherit">
+          <option value="">Todos os status</option>
+          <option value="rascunho">Rascunho</option>
+          <option value="aguardando_avaliacao">Aguardando avaliação</option>
+          <option value="em_correcao">Em correção</option>
+          <option value="aprovada">Aprovada</option>
+          <option value="descartada">Descartada</option>
+          <option value="encerrada">Encerrada</option>
+        </select>
+        <button class="btn-primario" style="width:auto" onclick="iniciarEditor()">+ Nova questão</button>
+      </div>
 
       <div class="card">
         <div class="tabela-wrapper">
           <table>
             <thead>
-              <tr>
-                <th>Código</th>
-                <th>Curso</th>
-                <th>Tipo</th>
-                <th>Dificuldade</th>
-                <th>Status</th>
-                <th>Prazo</th>
-                <th>Ações</th>
-              </tr>
+              <tr><th>Código</th><th>Curso</th><th>Tipo</th><th>Dificuldade</th><th>Status</th><th>Prazo</th><th>Ações</th></tr>
             </thead>
             <tbody id="tabela-minhas-questoes">
-              <tr><td colspan="7" style="text-align:center; color:#94A3B8; padding:24px">Carregando...</td></tr>
+              <tr><td colspan="7" style="text-align:center;color:#94A3B8;padding:24px">Carregando...</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ==================== NOVA QUESTÃO ==================== -->
+    <!-- EDITOR DE QUESTÕES -->
     <section id="secao-nova-questao" class="escondido">
-      <h1 class="pagina-titulo">Nova questão</h1>
-      <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+        <button class="btn-icone" onclick="mostrarSecao('minhas-questoes');carregarMinhasQuestoes()" title="Voltar">← Voltar</button>
+        <h1 class="pagina-titulo" id="editor-titulo" style="margin-bottom:0">Nova questão</h1>
+      </div>
+      <p class="pagina-subtitulo">Preencha todos os campos antes de submeter para avaliação.</p>
+
+      <div id="msg-editor" class="escondido"></div>
+
+      <!-- ESTRUTURA CURRICULAR (somente leitura para o criador em relação a curso/unidade/lição) -->
+      <div class="card">
+        <div class="card-titulo">📚 Estrutura curricular</div>
+        <div class="editor-estrutura">
+          <div class="campo">
+            <label>Curso</label>
+            <select id="editor-curso" onchange="aoSelecionarCurso()">
+              <option value="">Selecione o curso...</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label>Unidade</label>
+            <select id="editor-unidade" onchange="aoSelecionarUnidade()" disabled>
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label>Lição</label>
+            <select id="editor-licao" onchange="aoSelecionarLicao()" disabled>
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label>Componente</label>
+            <select id="editor-componente" onchange="aoSelecionarComponente()" disabled>
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+          <div class="campo" style="grid-column:1/-1">
+            <label>Habilidade</label>
+            <select id="editor-habilidade" disabled>
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIPO E DIFICULDADE -->
+      <div class="card">
+        <div class="card-titulo">⚙️ Configurações da questão</div>
+        <div class="editor-estrutura">
+          <div class="campo">
+            <label>Tipo</label>
+            <select id="editor-tipo" onchange="aoTrocarTipo()">
+              <option value="">Selecione o tipo...</option>
+              <option value="multipla_escolha">Múltipla escolha</option>
+              <option value="verdadeiro_falso">Verdadeiro / Falso</option>
+              <option value="dissertativa">Dissertativa</option>
+              <option value="preenchimento_lacunas">Preenchimento de lacunas</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label>Dificuldade percebida</label>
+            <select id="editor-dificuldade">
+              <option value="">Selecione...</option>
+              <option value="facil">Fácil</option>
+              <option value="medio">Médio</option>
+              <option value="dificil">Difícil</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label>Tempo estimado <small style="color:#94A3B8">(segundos, opcional)</small></label>
+            <input type="number" id="editor-tempo" placeholder="Ex: 120" min="0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ENUNCIADO -->
+      <div class="card">
+        <div class="card-titulo">✏️ Enunciado</div>
+        <div class="campo" style="margin-bottom:0">
+          <textarea id="editor-enunciado" placeholder="Digite o enunciado da questão..." style="min-height:120px"></textarea>
+        </div>
+      </div>
+
+      <!-- CONTEÚDO POR TIPO -->
+
+      <!-- Múltipla escolha -->
+      <div class="card secao-tipo escondido" id="secao-multipla">
+        <div class="card-titulo">Alternativas <small style="font-weight:400;color:#94A3B8">— marque o botão à esquerda para indicar a correta</small></div>
+        <div id="lista-alternativas"></div>
+        <button class="btn-secundario" style="margin-top:8px;font-size:13px" onclick="adicionarAlternativa()">+ Adicionar alternativa</button>
+      </div>
+
+      <!-- Verdadeiro/Falso -->
+      <div class="card secao-tipo escondido" id="secao-vf">
+        <div class="card-titulo">Resposta correta</div>
+        <div style="display:flex;gap:24px">
+          <label style="display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer">
+            <input type="radio" name="vf-resposta" value="true" /> Verdadeiro
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer">
+            <input type="radio" name="vf-resposta" value="false" /> Falso
+          </label>
+        </div>
+      </div>
+
+      <!-- Dissertativa -->
+      <div class="card secao-tipo escondido" id="secao-dissertativa">
+        <div class="card-titulo">Gabarito / Resposta esperada</div>
+        <div class="campo" style="margin-bottom:0">
+          <textarea id="editor-gabarito" placeholder="Descreva a resposta esperada ou os critérios de correção..." style="min-height:100px"></textarea>
+        </div>
+      </div>
+
+      <!-- Preenchimento de lacunas -->
+      <div class="card secao-tipo escondido" id="secao-lacunas">
+        <div class="card-titulo">Texto com lacunas</div>
+        <p style="font-size:13px;color:#64748B;margin-bottom:12px">
+          Use <code style="background:#F1F5F9;padding:2px 6px;border-radius:4px">___</code> (três underscores) para marcar cada lacuna no texto.
+        </p>
+        <div class="campo">
+          <label>Texto da questão</label>
+          <textarea id="editor-lacunas-texto" placeholder="Ex: A capital do Brasil é ___ e foi fundada em ___."
+            oninput="atualizarPreviewLacunas()" style="min-height:80px"></textarea>
+        </div>
+        <div class="campo">
+          <label>Respostas esperadas <small style="color:#94A3B8">(separe por ponto e vírgula, na ordem das lacunas)</small></label>
+          <input type="text" id="editor-lacunas-respostas" placeholder="Ex: Brasília; 1960" />
+        </div>
+        <div class="campo">
+          <label style="color:#94A3B8">Preview</label>
+          <div id="preview-lacunas" style="padding:12px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;font-size:14px;min-height:40px;line-height:2">
+            <span style="color:#CBD5E1">O preview aparecerá aqui conforme você digita...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AÇÕES -->
+      <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:4px;padding-bottom:32px">
+        <button class="btn-secundario" onclick="mostrarSecao('minhas-questoes');carregarMinhasQuestoes()">Cancelar</button>
+        <button class="btn-secundario" id="btn-salvar-rascunho" onclick="salvarRascunho()">💾 Salvar rascunho</button>
+        <button class="btn-primario" style="width:auto" id="btn-submeter" onclick="submeterQuestao()">📤 Submeter para avaliação</button>
+      </div>
     </section>
 
-    <!-- ==================== NOTIFICAÇÕES ==================== -->
+    <!-- NOTIFICAÇÕES -->
     <section id="secao-notificacoes" class="escondido">
       <h1 class="pagina-titulo">Notificações</h1>
       <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
@@ -117,11 +284,122 @@
   </main>
 </div>
 
-<!-- Supabase SDK -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-config.js"></script>
 <script src="../js/guard.js"></script>
-<script src="../js/criador.js"></script>
+<script src="../js/questoes.js"></script>
+<script>
+  function mostrarSecao(secao) {
+    document.querySelectorAll('main section').forEach(s => s.classList.add('escondido'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('ativo'));
+    document.getElementById('secao-' + secao).classList.remove('escondido');
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      if (btn.getAttribute('onclick')?.includes(secao)) btn.classList.add('ativo');
+    });
+  }
+
+  // ── PAINEL ──
+  async function carregarPainel() {
+    const uid = window.usuarioLogado?.id;
+    if (!uid) return;
+
+    const { data: designacoes } = await db
+      .from('designacoes')
+      .select('curso_id, cursos(nome, sigla)')
+      .eq('usuario_id', uid).eq('papel', 'criador');
+
+    document.getElementById('total-designacoes').textContent = designacoes?.length ?? 0;
+
+    const lista = document.getElementById('lista-designacoes');
+    if (!designacoes || designacoes.length === 0) {
+      lista.innerHTML = '<p style="color:#94A3B8;font-size:14px">Você ainda não foi designado para nenhum curso.</p>';
+    } else {
+      lista.innerHTML = designacoes.map(d => `
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #E2E8F0">
+          <span class="badge badge-criador">${d.cursos.sigla}</span>
+          <span style="font-size:14px">${d.cursos.nome}</span>
+        </div>`).join('');
+    }
+
+    const { data: questoes } = await db.from('questoes').select('status').eq('criador_id', uid);
+    if (questoes) {
+      document.getElementById('total-rascunhos').textContent   = questoes.filter(q => q.status === 'rascunho').length;
+      document.getElementById('total-aguardando').textContent  = questoes.filter(q => q.status === 'aguardando_avaliacao').length;
+      document.getElementById('total-correcao').textContent    = questoes.filter(q => q.status === 'em_correcao').length;
+      document.getElementById('total-aprovadas').textContent   = questoes.filter(q => q.status === 'aprovada').length;
+    }
+
+    // Destaque para questões devolvidas
+    const emCorrecao = questoes?.filter(q => q.status === 'em_correcao') ?? [];
+    if (emCorrecao.length > 0) {
+      document.getElementById('card-correcao').classList.remove('escondido');
+      const { data: qc } = await db.from('questoes')
+        .select('id, codigo, enunciado')
+        .eq('criador_id', uid).eq('status', 'em_correcao');
+      document.getElementById('lista-correcao').innerHTML = (qc || []).map(q => `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #FCA5A5;gap:12px;flex-wrap:wrap">
+          <div>
+            <span class="tag-codigo">${q.codigo || '—'}</span>
+            <span style="font-size:13px;color:#64748B;margin-left:8px">${q.enunciado?.substring(0, 80)}${q.enunciado?.length > 80 ? '…' : ''}</span>
+          </div>
+          <button class="btn-secundario" style="font-size:13px;padding:6px 14px;color:#DC2626;border-color:#DC2626"
+            onclick="iniciarEditor('${q.id}')">Corrigir →</button>
+        </div>`).join('');
+    }
+  }
+
+  // ── MINHAS QUESTÕES ──
+  async function carregarMinhasQuestoes() {
+    mostrarSecao('minhas-questoes');
+    const uid = window.usuarioLogado?.id;
+    const tbody = document.getElementById('tabela-minhas-questoes');
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#94A3B8;padding:24px">Carregando...</td></tr>';
+
+    const filtro = document.getElementById('filtro-status').value;
+    let query = db.from('questoes').select('*, cursos(nome)').eq('criador_id', uid).order('criado_em', { ascending: false });
+    if (filtro) query = query.eq('status', filtro);
+
+    const { data: questoes } = await query;
+
+    if (!questoes || questoes.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#94A3B8;padding:24px">Nenhuma questão encontrada.</td></tr>';
+      return;
+    }
+
+    const statusLabel = {
+      rascunho:             '<span class="badge badge-inativo">Rascunho</span>',
+      aguardando_avaliacao: '<span class="badge badge-coord">Aguard. avaliação</span>',
+      em_correcao:          '<span class="badge badge-criador">Em correção</span>',
+      aprovada:             '<span class="badge badge-ativo">Aprovada</span>',
+      descartada:           '<span class="badge badge-inativo">Descartada</span>',
+      encerrada:            '<span class="badge badge-inativo">Encerrada</span>',
+    };
+    const tipoLabel = { multipla_escolha:'Múlt. escolha', verdadeiro_falso:'V/F', dissertativa:'Dissertativa', preenchimento_lacunas:'Lacunas' };
+    const difLabel  = { facil:'<span class="badge badge-ativo">Fácil</span>', medio:'<span class="badge badge-coord">Médio</span>', dificil:'<span class="badge badge-criador">Difícil</span>' };
+
+    tbody.innerHTML = questoes.map(q => `
+      <tr>
+        <td><span class="tag-codigo">${q.codigo || '—'}</span></td>
+        <td>${q.cursos?.nome || '—'}</td>
+        <td style="font-size:13px">${tipoLabel[q.tipo] || q.tipo}</td>
+        <td>${difLabel[q.dificuldade] || '—'}</td>
+        <td>${statusLabel[q.status] || q.status}</td>
+        <td style="font-size:13px;color:#64748B">${q.prazo ? new Date(q.prazo).toLocaleDateString('pt-BR') : '—'}</td>
+        <td>
+          ${['rascunho','em_correcao'].includes(q.status)
+            ? `<button class="btn-icone" title="Editar" onclick="iniciarEditor('${q.id}')">✏️</button>`
+            : `<button class="btn-icone" title="Visualizar" onclick="iniciarEditor('${q.id}')">👁️</button>`}
+        </td>
+      </tr>`).join('');
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      carregarPainel();
+      renderizarAlternativas();
+    }, 600);
+  });
+</script>
 
 </body>
 </html>
