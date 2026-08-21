@@ -5,96 +5,247 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Coordenador — Banco de Questões</title>
   <link rel="stylesheet" href="../css/estilo.css" />
+  <style>
+    .arvore-curricular {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .coluna-arvore {
+      background: var(--cor-branco);
+      border: 1px solid var(--cor-borda);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .coluna-arvore-header {
+      background: var(--cor-fundo);
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cor-texto-suave);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--cor-borda);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .coluna-arvore-body { padding: 8px; min-height: 80px; }
+    .item-arvore {
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-bottom: 4px;
+    }
+    .item-arvore:hover { background: var(--cor-primaria-leve); }
+    .item-arvore.ativo { background: var(--cor-primaria-leve); border-left: 3px solid var(--cor-primaria); }
+    .btn-add-coluna {
+      background: none;
+      border: none;
+      color: var(--cor-primaria);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+    }
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--cor-texto-suave);
+      margin-bottom: 16px;
+      padding: 8px 12px;
+      background: var(--cor-fundo);
+      border-radius: var(--raio);
+      border: 1px solid var(--cor-borda);
+    }
+    .grid-metas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .meta-item {
+      background: var(--cor-fundo);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio);
+      padding: 12px;
+    }
+    .meta-item label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cor-texto-suave);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 768px) {
+      .arvore-curricular { grid-template-columns: 1fr; }
+      .grid-metas { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
 <div class="layout">
-
-  <!-- Sidebar -->
   <aside class="sidebar">
     <div class="sidebar-logo">
       <h2>Banco de Questões</h2>
       <span>Coordenador</span>
     </div>
-
     <nav class="sidebar-nav">
-      <button class="nav-item ativo" onclick="mostrarSecao('usuarios')">
-        👤 Usuários
-      </button>
-      <button class="nav-item" onclick="mostrarSecao('cursos')">
-        📚 Cursos
-      </button>
-      <button class="nav-item" onclick="mostrarSecao('designacoes')">
-        📋 Designações
-      </button>
-      <button class="nav-item" onclick="mostrarSecao('questoes')">
-        ❓ Questões
-      </button>
+      <button class="nav-item ativo" onclick="mostrarSecao('usuarios')">👤 Usuários</button>
+      <button class="nav-item" onclick="mostrarSecao('cursos')">📚 Cursos</button>
+      <button class="nav-item" onclick="mostrarSecao('designacoes')">📋 Designações</button>
+      <button class="nav-item" onclick="mostrarSecao('questoes')">❓ Questões</button>
       <div class="nav-separador"></div>
       <button class="nav-item" onclick="mostrarSecao('notificacoes')">
         🔔 Notificações
         <span id="badge-notif" class="notif-badge escondido">0</span>
       </button>
     </nav>
-
     <div class="sidebar-rodape">
       <div class="usuario-info" id="info-usuario">Carregando...</div>
       <button class="btn-perigo" style="width:100%" onclick="sair()">Sair</button>
     </div>
   </aside>
 
-  <!-- Conteúdo -->
   <main class="conteudo">
 
-    <!-- ==================== SEÇÃO: USUÁRIOS ==================== -->
+    <!-- USUÁRIOS -->
     <section id="secao-usuarios">
       <h1 class="pagina-titulo">Usuários</h1>
       <p class="pagina-subtitulo">Cadastre e gerencie os usuários do sistema.</p>
-
-      <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
-        <button class="btn-primario" style="width:auto" onclick="abrirModalNovoUsuario()">
-          + Novo usuário
-        </button>
+      <div style="margin-bottom:20px">
+        <button class="btn-primario" style="width:auto" onclick="abrirModalNovoUsuario()">+ Novo usuário</button>
       </div>
-
       <div id="mensagem-usuarios" class="escondido"></div>
-
       <div class="card">
         <div class="tabela-wrapper">
           <table>
             <thead>
-              <tr>
-                <th>Nome</th>
-                <th>E-mail</th>
-                <th>Papéis</th>
-                <th>Status</th>
-                <th>Ações</th>
-              </tr>
+              <tr><th>Nome</th><th>E-mail</th><th>Papéis</th><th>Status</th><th>Ações</th></tr>
             </thead>
             <tbody id="tabela-usuarios">
-              <tr><td colspan="5" style="text-align:center; color:#94A3B8; padding:24px">Carregando...</td></tr>
+              <tr><td colspan="5" style="text-align:center;color:#94A3B8;padding:24px">Carregando...</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SEÇÕES FUTURAS (placeholder) ==================== -->
+    <!-- CURSOS -->
     <section id="secao-cursos" class="escondido">
-      <h1 class="pagina-titulo">Cursos</h1>
-      <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
+      <h1 class="pagina-titulo">Estrutura curricular</h1>
+      <p class="pagina-subtitulo">Navegue pela hierarquia: Curso → Unidade → Lição → Componente → Habilidade.</p>
+      <div class="breadcrumb" id="breadcrumb-curricular">Cursos</div>
+      <div class="arvore-curricular">
+        <div class="coluna-arvore">
+          <div class="coluna-arvore-header">
+            📚 Cursos
+            <button class="btn-add-coluna" title="Novo curso" onclick="abrirModalCurso()">+</button>
+          </div>
+          <div class="coluna-arvore-body" id="lista-cursos">
+            <p style="color:#94A3B8;font-size:13px;padding:8px">Carregando...</p>
+          </div>
+        </div>
+        <div class="coluna-arvore escondido" id="painel-unidades">
+          <div class="coluna-arvore-header">
+            📂 Unidades
+            <button class="btn-add-coluna" title="Nova unidade" onclick="abrirModalUnidade()">+</button>
+          </div>
+          <div class="coluna-arvore-body" id="lista-unidades"></div>
+        </div>
+        <div class="coluna-arvore escondido" id="painel-licoes">
+          <div class="coluna-arvore-header">
+            📖 Lições
+            <button class="btn-add-coluna" title="Nova lição" onclick="abrirModalLicao()">+</button>
+          </div>
+          <div class="coluna-arvore-body" id="lista-licoes"></div>
+        </div>
+        <div class="coluna-arvore escondido" id="painel-componentes">
+          <div class="coluna-arvore-header">
+            🧩 Componentes
+            <button class="btn-add-coluna" title="Novo componente" onclick="abrirModalComponente()">+</button>
+          </div>
+          <div class="coluna-arvore-body" id="lista-componentes"></div>
+        </div>
+        <div class="coluna-arvore escondido" id="painel-habilidades">
+          <div class="coluna-arvore-header">
+            🎯 Habilidades
+            <button class="btn-add-coluna" title="Nova habilidade" onclick="abrirModalHabilidade()">+</button>
+          </div>
+          <div class="coluna-arvore-body" id="lista-habilidades"></div>
+        </div>
+      </div>
     </section>
 
+    <!-- DESIGNAÇÕES -->
     <section id="secao-designacoes" class="escondido">
       <h1 class="pagina-titulo">Designações</h1>
-      <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
+      <p class="pagina-subtitulo">Defina quais professores são criadores e avaliadores em cada curso.</p>
+
+      <div style="display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:start">
+
+        <!-- Lista de cursos -->
+        <div class="coluna-arvore">
+          <div class="coluna-arvore-header">📚 Cursos</div>
+          <div class="coluna-arvore-body" id="lista-cursos-designacao">
+            <p style="color:#94A3B8;font-size:13px;padding:8px">Carregando...</p>
+          </div>
+        </div>
+
+        <!-- Detalhe do curso -->
+        <div id="painel-designacoes-detalhe" class="escondido">
+          <h2 class="pagina-subtitulo" id="titulo-curso-designacao" style="font-size:17px;font-weight:600;color:#1E293B;margin-bottom:20px"></h2>
+
+          <!-- Criadores -->
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-titulo" style="justify-content:space-between">
+              ✏️ Professores Criadores
+              <button class="btn-secundario" style="font-size:13px;padding:6px 14px" onclick="abrirModalDesignacao('criador')">+ Designar criador</button>
+            </div>
+            <div class="tabela-wrapper">
+              <table>
+                <thead>
+                  <tr><th>Nome</th><th>E-mail</th><th>Permissões</th><th></th></tr>
+                </thead>
+                <tbody id="tabela-criadores">
+                  <tr><td colspan="4" style="text-align:center;color:#94A3B8;padding:16px">Selecione um curso.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Avaliadores -->
+          <div class="card">
+            <div class="card-titulo" style="justify-content:space-between">
+              🔍 Professores Avaliadores
+              <button class="btn-secundario" style="font-size:13px;padding:6px 14px" onclick="abrirModalDesignacao('avaliador')">+ Designar avaliador</button>
+            </div>
+            <div class="tabela-wrapper">
+              <table>
+                <thead>
+                  <tr><th>Nome</th><th>E-mail</th><th></th><th></th></tr>
+                </thead>
+                <tbody id="tabela-avaliadores">
+                  <tr><td colspan="4" style="text-align:center;color:#94A3B8;padding:16px">Selecione um curso.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </section>
 
+    <!-- QUESTÕES -->
     <section id="secao-questoes" class="escondido">
       <h1 class="pagina-titulo">Questões</h1>
       <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
     </section>
 
+    <!-- NOTIFICAÇÕES -->
     <section id="secao-notificacoes" class="escondido">
       <h1 class="pagina-titulo">Notificações</h1>
       <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
@@ -104,53 +255,27 @@
 </div>
 
 
-<!-- ==================== MODAL: NOVO / EDITAR USUÁRIO ==================== -->
+<!-- MODAL: USUÁRIO -->
 <div id="modal-usuario" class="modal-overlay escondido">
   <div class="modal">
     <h2 class="modal-titulo" id="modal-usuario-titulo">Novo usuário</h2>
-
     <div id="mensagem-modal" class="escondido"></div>
-
+    <div class="campo"><label>Nome completo</label><input type="text" id="campo-nome" placeholder="Ex: Maria Silva" /></div>
+    <div class="campo"><label>E-mail</label><input type="email" id="campo-email-modal" placeholder="maria@escola.com" /></div>
     <div class="campo">
-      <label for="campo-nome">Nome completo</label>
-      <input type="text" id="campo-nome" placeholder="Ex: Maria Silva" />
-    </div>
-
-    <div class="campo">
-      <label for="campo-email-modal">E-mail</label>
-      <input type="email" id="campo-email-modal" placeholder="maria@escola.com" />
-    </div>
-
-    <div class="campo">
-      <label for="campo-senha-modal">Senha inicial</label>
+      <label>Senha inicial</label>
       <input type="password" id="campo-senha-modal" placeholder="Mínimo 6 caracteres" />
-      <small style="color:#94A3B8; font-size:12px">Deixe em branco ao editar para manter a senha atual.</small>
+      <small style="color:#94A3B8;font-size:12px">Deixe em branco ao editar para manter a senha atual.</small>
     </div>
-
-    <div class="card" style="margin-bottom:0; padding:16px">
+    <div class="card" style="margin-bottom:0;padding:16px">
       <div class="card-titulo" style="margin-bottom:12px">Papéis</div>
-
-      <label style="display:flex; align-items:center; gap:10px; margin-bottom:10px; cursor:pointer; font-size:14px">
-        <input type="checkbox" id="papel-coordenador" />
-        Coordenador
-      </label>
-      <label style="display:flex; align-items:center; gap:10px; margin-bottom:10px; cursor:pointer; font-size:14px">
-        <input type="checkbox" id="papel-criador" />
-        Professor Criador
-      </label>
-      <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:14px">
-        <input type="checkbox" id="papel-avaliador" />
-        Professor Avaliador
-      </label>
+      <label style="display:flex;align-items:center;gap:10px;margin-bottom:10px;cursor:pointer;font-size:14px"><input type="checkbox" id="papel-coordenador" /> Coordenador</label>
+      <label style="display:flex;align-items:center;gap:10px;margin-bottom:10px;cursor:pointer;font-size:14px"><input type="checkbox" id="papel-criador" /> Professor Criador</label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px"><input type="checkbox" id="papel-avaliador" /> Professor Avaliador</label>
     </div>
-
     <div class="campo" style="margin-top:16px">
-      <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:14px">
-        <input type="checkbox" id="campo-ativo" checked />
-        Usuário ativo
-      </label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px"><input type="checkbox" id="campo-ativo" checked /> Usuário ativo</label>
     </div>
-
     <div class="modal-acoes">
       <button class="btn-secundario" onclick="fecharModalUsuario()">Cancelar</button>
       <button class="btn-primario" style="width:auto" id="btn-salvar-usuario" onclick="salvarUsuario()">Salvar</button>
@@ -158,12 +283,163 @@
   </div>
 </div>
 
+<!-- MODAL: CURSO -->
+<div id="modal-curso" class="modal-overlay escondido">
+  <div class="modal">
+    <h2 class="modal-titulo" id="modal-curso-titulo">Novo curso</h2>
+    <div id="msg-modal-curso" class="escondido"></div>
+    <div class="campo"><label>Nome do curso</label><input type="text" id="campo-curso-nome" placeholder="Ex: Matemática Básica" /></div>
+    <div class="campo">
+      <label>Sigla <small style="color:#94A3B8">(usada no código das questões, ex: MAT)</small></label>
+      <input type="text" id="campo-curso-sigla" placeholder="MAT" maxlength="10" style="text-transform:uppercase" />
+    </div>
+    <div class="campo"><label>Descrição <small style="color:#94A3B8">(opcional)</small></label><textarea id="campo-curso-descricao" placeholder="Descreva o curso..."></textarea></div>
+    <div class="campo"><label style="display:flex;align-items:center;gap:10px;cursor:pointer"><input type="checkbox" id="campo-curso-ativo" checked /> Curso ativo</label></div>
+    <div class="modal-acoes">
+      <button class="btn-secundario" onclick="fecharModal('modal-curso')">Cancelar</button>
+      <button class="btn-primario" style="width:auto" onclick="salvarCurso()">Salvar</button>
+    </div>
+  </div>
+</div>
 
-<!-- Supabase SDK -->
+<!-- MODAL: UNIDADE -->
+<div id="modal-unidade" class="modal-overlay escondido">
+  <div class="modal">
+    <h2 class="modal-titulo" id="modal-unidade-titulo">Nova unidade</h2>
+    <div id="msg-modal-unidade" class="escondido"></div>
+    <div class="campo"><label>Nome da unidade</label><input type="text" id="campo-unidade-nome" placeholder="Ex: Unidade 1 — Números Naturais" /></div>
+    <div class="campo"><label>Sigla <small style="color:#94A3B8">(ex: U1)</small></label><input type="text" id="campo-unidade-sigla" placeholder="U1" maxlength="10" style="text-transform:uppercase" /></div>
+    <div class="campo"><label>Ordem</label><input type="number" id="campo-unidade-ordem" value="1" min="1" /></div>
+    <div class="modal-acoes">
+      <button class="btn-secundario" onclick="fecharModal('modal-unidade')">Cancelar</button>
+      <button class="btn-primario" style="width:auto" onclick="salvarUnidade()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: LIÇÃO -->
+<div id="modal-licao" class="modal-overlay escondido">
+  <div class="modal">
+    <h2 class="modal-titulo" id="modal-licao-titulo">Nova lição</h2>
+    <div id="msg-modal-licao" class="escondido"></div>
+    <div class="campo"><label>Nome da lição</label><input type="text" id="campo-licao-nome" placeholder="Ex: Lição 1 — Adição e subtração" /></div>
+    <div class="campo"><label>Ordem</label><input type="number" id="campo-licao-ordem" value="1" min="1" /></div>
+    <div class="modal-acoes">
+      <button class="btn-secundario" onclick="fecharModal('modal-licao')">Cancelar</button>
+      <button class="btn-primario" style="width:auto" onclick="salvarLicao()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: COMPONENTE -->
+<div id="modal-componente" class="modal-overlay escondido">
+  <div class="modal">
+    <h2 class="modal-titulo" id="modal-componente-titulo">Novo componente</h2>
+    <div id="msg-modal-componente" class="escondido"></div>
+    <div class="campo"><label>Nome do componente</label><input type="text" id="campo-componente-nome" placeholder="Ex: Operações fundamentais" /></div>
+    <div class="modal-acoes">
+      <button class="btn-secundario" onclick="fecharModal('modal-componente')">Cancelar</button>
+      <button class="btn-primario" style="width:auto" onclick="salvarComponente()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: HABILIDADE -->
+<div id="modal-habilidade" class="modal-overlay escondido">
+  <div class="modal">
+    <h2 class="modal-titulo" id="modal-habilidade-titulo">Nova habilidade</h2>
+    <div id="msg-modal-habilidade" class="escondido"></div>
+    <div class="campo"><label>Descrição da habilidade</label><textarea id="campo-habilidade-descricao" placeholder="Ex: Resolver adições com números naturais até 1000."></textarea></div>
+    <div class="modal-acoes">
+      <button class="btn-secundario" onclick="fecharModal('modal-habilidade')">Cancelar</button>
+      <button class="btn-primario" style="width:auto" onclick="salvarHabilidade()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: METAS -->
+<div id="modal-metas" class="modal-overlay escondido">
+  <div class="modal" style="max-width:560px">
+    <h2 class="modal-titulo" id="modal-metas-titulo">Metas de questões</h2>
+    <div id="msg-modal-metas" class="escondido"></div>
+    <p style="font-size:13px;color:#64748B;margin-bottom:16px">Defina quantas questões de cada tipo são necessárias e o prazo de entrega.</p>
+    <div class="grid-metas">
+      <div class="meta-item">
+        <label>Múltipla escolha</label>
+        <div class="campo"><input type="number" id="meta-qtd-multipla_escolha" value="0" min="0" /></div>
+        <div class="campo"><label style="font-size:12px;color:#94A3B8">Prazo</label><input type="date" id="meta-prazo-multipla_escolha" /></div>
+      </div>
+      <div class="meta-item">
+        <label>Verdadeiro/Falso</label>
+        <div class="campo"><input type="number" id="meta-qtd-verdadeiro_falso" value="0" min="0" /></div>
+        <div class="campo"><label style="font-size:12px;color:#94A3B8">Prazo</label><input type="date" id="meta-prazo-verdadeiro_falso" /></div>
+      </div>
+      <div class="meta-item">
+        <label>Dissertativa</label>
+        <div class="campo"><input type="number" id="meta-qtd-dissertativa" value="0" min="0" /></div>
+        <div class="campo"><label style="font-size:12px;color:#94A3B8">Prazo</label><input type="date" id="meta-prazo-dissertativa" /></div>
+      </div>
+      <div class="meta-item">
+        <label>Preench. de lacunas</label>
+        <div class="campo"><input type="number" id="meta-qtd-preenchimento_lacunas" value="0" min="0" /></div>
+        <div class="campo"><label style="font-size:12px;color:#94A3B8">Prazo</label><input type="date" id="meta-prazo-preenchimento_lacunas" /></div>
+      </div>
+    </div>
+    <div class="modal-acoes">
+      <button class="btn-secundario" onclick="fecharModal('modal-metas')">Cancelar</button>
+      <button class="btn-primario" style="width:auto" onclick="salvarMetas()">Salvar metas</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- MODAL: DESIGNAÇÃO -->
+<div id="modal-designacao" class="modal-overlay escondido">
+  <div class="modal">
+    <h2 class="modal-titulo" id="modal-designacao-titulo">Designar professor</h2>
+    <input type="hidden" id="modal-designacao-papel" />
+    <div id="msg-modal-designacao" class="escondido"></div>
+    <div class="campo">
+      <label>Professor</label>
+      <select id="campo-usuario-designacao">
+        <option value="">Selecione um professor...</option>
+      </select>
+    </div>
+    <div id="campo-visibilidade-criador" class="campo escondido">
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px">
+        <input type="checkbox" id="campo-pode-ver-alheias" />
+        Permitir que este criador veja questões de outros criadores neste curso
+      </label>
+    </div>
+    <div class="modal-acoes">
+      <button class="btn-secundario" onclick="fecharModal('modal-designacao')">Cancelar</button>
+      <button class="btn-primario" style="width:auto" onclick="salvarDesignacao()">Designar</button>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-config.js"></script>
 <script src="../js/guard.js"></script>
 <script src="../js/usuarios.js"></script>
+<script src="../js/cursos.js"></script>
+<script src="../js/designacoes.js"></script>
+<script>
+  function mostrarSecao(secao) {
+    document.querySelectorAll('main section').forEach(s => s.classList.add('escondido'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('ativo'));
+    document.getElementById('secao-' + secao).classList.remove('escondido');
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      if (btn.getAttribute('onclick')?.includes(secao)) btn.classList.add('ativo');
+    });
+    if (secao === 'usuarios') carregarUsuarios();
+    if (secao === 'cursos') iniciarModuloCursos();
+    if (secao === 'designacoes') iniciarModuloDesignacoes();
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(carregarUsuarios, 600);
+  });
+</script>
 
 </body>
 </html>
