@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coordenador — Banco de Questões</title>
+  <link rel="stylesheet" href="../css/estilo.css" />
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <h2>Banco de Questões</h2>
+      <span>Coordenador</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item ativo" onclick="mostrarSecao('usuarios')">
+        👤 Usuários
+      </button>
+      <button class="nav-item" onclick="mostrarSecao('cursos')">
+        📚 Cursos
+      </button>
+      <button class="nav-item" onclick="mostrarSecao('designacoes')">
+        📋 Designações
+      </button>
+      <button class="nav-item" onclick="mostrarSecao('questoes')">
+        ❓ Questões
+      </button>
+      <div class="nav-separador"></div>
+      <button class="nav-item" onclick="mostrarSecao('notificacoes')">
+        🔔 Notificações
+        <span id="badge-notif" class="notif-badge escondido">0</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-rodape">
+      <div class="usuario-info" id="info-usuario">Carregando...</div>
+      <button class="btn-perigo" style="width:100%" onclick="sair()">Sair</button>
+    </div>
+  </aside>
+
+  <!-- Conteúdo -->
+  <main class="conteudo">
+
+    <!-- ==================== SEÇÃO: USUÁRIOS ==================== -->
+    <section id="secao-usuarios">
+      <h1 class="pagina-titulo">Usuários</h1>
+      <p class="pagina-subtitulo">Cadastre e gerencie os usuários do sistema.</p>
+
+      <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
+        <button class="btn-primario" style="width:auto" onclick="abrirModalNovoUsuario()">
+          + Novo usuário
+        </button>
+      </div>
+
+      <div id="mensagem-usuarios" class="escondido"></div>
+
+      <div class="card">
+        <div class="tabela-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Papéis</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-usuarios">
+              <tr><td colspan="5" style="text-align:center; color:#94A3B8; padding:24px">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÕES FUTURAS (placeholder) ==================== -->
+    <section id="secao-cursos" class="escondido">
+      <h1 class="pagina-titulo">Cursos</h1>
+      <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
+    </section>
+
+    <section id="secao-designacoes" class="escondido">
+      <h1 class="pagina-titulo">Designações</h1>
+      <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
+    </section>
+
+    <section id="secao-questoes" class="escondido">
+      <h1 class="pagina-titulo">Questões</h1>
+      <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
+    </section>
+
+    <section id="secao-notificacoes" class="escondido">
+      <h1 class="pagina-titulo">Notificações</h1>
+      <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
+    </section>
+
+  </main>
+</div>
+
+
+<!-- ==================== MODAL: NOVO / EDITAR USUÁRIO ==================== -->
+<div id="modal-usuario" class="modal-overlay escondido">
+  <div class="modal">
+    <h2 class="modal-titulo" id="modal-usuario-titulo">Novo usuário</h2>
+
+    <div id="mensagem-modal" class="escondido"></div>
+
+    <div class="campo">
+      <label for="campo-nome">Nome completo</label>
+      <input type="text" id="campo-nome" placeholder="Ex: Maria Silva" />
+    </div>
+
+    <div class="campo">
+      <label for="campo-email-modal">E-mail</label>
+      <input type="email" id="campo-email-modal" placeholder="maria@escola.com" />
+    </div>
+
+    <div class="campo">
+      <label for="campo-senha-modal">Senha inicial</label>
+      <input type="password" id="campo-senha-modal" placeholder="Mínimo 6 caracteres" />
+      <small style="color:#94A3B8; font-size:12px">Deixe em branco ao editar para manter a senha atual.</small>
+    </div>
+
+    <div class="card" style="margin-bottom:0; padding:16px">
+      <div class="card-titulo" style="margin-bottom:12px">Papéis</div>
+
+      <label style="display:flex; align-items:center; gap:10px; margin-bottom:10px; cursor:pointer; font-size:14px">
+        <input type="checkbox" id="papel-coordenador" />
+        Coordenador
+      </label>
+      <label style="display:flex; align-items:center; gap:10px; margin-bottom:10px; cursor:pointer; font-size:14px">
+        <input type="checkbox" id="papel-criador" />
+        Professor Criador
+      </label>
+      <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:14px">
+        <input type="checkbox" id="papel-avaliador" />
+        Professor Avaliador
+      </label>
+    </div>
+
+    <div class="campo" style="margin-top:16px">
+      <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:14px">
+        <input type="checkbox" id="campo-ativo" checked />
+        Usuário ativo
+      </label>
+    </div>
+
+    <div class="modal-acoes">
+      <button class="btn-secundario" onclick="fecharModalUsuario()">Cancelar</button>
+      <button class="btn-primario" style="width:auto" id="btn-salvar-usuario" onclick="salvarUsuario()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase-config.js"></script>
+<script src="../js/guard.js"></script>
+<script src="../js/usuarios.js"></script>
+
+</body>
+</html>
