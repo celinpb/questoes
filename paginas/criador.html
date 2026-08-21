@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professor Criador — Banco de Questões</title>
+  <link rel="stylesheet" href="../css/estilo.css" />
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <h2>Banco de Questões</h2>
+      <span>Professor Criador</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item ativo" onclick="mostrarSecao('painel')">
+        🏠 Painel
+      </button>
+      <button class="nav-item" onclick="mostrarSecao('minhas-questoes')">
+        📝 Minhas questões
+      </button>
+      <button class="nav-item" onclick="mostrarSecao('nova-questao')">
+        ➕ Nova questão
+      </button>
+      <div class="nav-separador"></div>
+      <button class="nav-item" onclick="mostrarSecao('notificacoes')">
+        🔔 Notificações
+        <span id="badge-notif" class="notif-badge escondido">0</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-rodape">
+      <div class="usuario-info" id="info-usuario">Carregando...</div>
+      <button class="btn-perigo" style="width:100%" onclick="sair()">Sair</button>
+    </div>
+  </aside>
+
+  <!-- Conteúdo -->
+  <main class="conteudo">
+
+    <!-- ==================== PAINEL ==================== -->
+    <section id="secao-painel">
+      <h1 class="pagina-titulo">Olá! 👋</h1>
+      <p class="pagina-subtitulo">Acompanhe abaixo suas designações e o progresso das questões.</p>
+
+      <div id="cards-resumo" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:16px; margin-bottom:24px">
+        <div class="card" style="text-align:center">
+          <div style="font-size:28px; font-weight:700; color:#2563EB" id="total-designacoes">—</div>
+          <div style="font-size:13px; color:#64748B; margin-top:4px">Cursos designados</div>
+        </div>
+        <div class="card" style="text-align:center">
+          <div style="font-size:28px; font-weight:700; color:#D97706" id="total-rascunhos">—</div>
+          <div style="font-size:13px; color:#64748B; margin-top:4px">Rascunhos</div>
+        </div>
+        <div class="card" style="text-align:center">
+          <div style="font-size:28px; font-weight:700; color:#7C3AED" id="total-aguardando">—</div>
+          <div style="font-size:13px; color:#64748B; margin-top:4px">Aguardando avaliação</div>
+        </div>
+        <div class="card" style="text-align:center">
+          <div style="font-size:28px; font-weight:700; color:#16A34A" id="total-aprovadas">—</div>
+          <div style="font-size:13px; color:#64748B; margin-top:4px">Aprovadas</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-titulo">📋 Minhas designações</div>
+        <div id="lista-designacoes">
+          <p style="color:#94A3B8; font-size:14px">Carregando...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MINHAS QUESTÕES ==================== -->
+    <section id="secao-minhas-questoes" class="escondido">
+      <h1 class="pagina-titulo">Minhas questões</h1>
+      <p class="pagina-subtitulo">Gerencie as questões que você criou.</p>
+
+      <div class="card">
+        <div class="tabela-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Curso</th>
+                <th>Tipo</th>
+                <th>Dificuldade</th>
+                <th>Status</th>
+                <th>Prazo</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-minhas-questoes">
+              <tr><td colspan="7" style="text-align:center; color:#94A3B8; padding:24px">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NOVA QUESTÃO ==================== -->
+    <section id="secao-nova-questao" class="escondido">
+      <h1 class="pagina-titulo">Nova questão</h1>
+      <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
+    </section>
+
+    <!-- ==================== NOTIFICAÇÕES ==================== -->
+    <section id="secao-notificacoes" class="escondido">
+      <h1 class="pagina-titulo">Notificações</h1>
+      <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
+    </section>
+
+  </main>
+</div>
+
+<!-- Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase-config.js"></script>
+<script src="../js/guard.js"></script>
+<script src="../js/criador.js"></script>
+
+</body>
+</html>
