@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professor Avaliador — Banco de Questões</title>
+  <link rel="stylesheet" href="../css/estilo.css" />
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <h2>Banco de Questões</h2>
+      <span>Professor Avaliador</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item ativo" onclick="mostrarSecao('painel')">
+        🏠 Painel
+      </button>
+      <button class="nav-item" onclick="mostrarSecao('fila')">
+        📋 Fila de avaliação
+      </button>
+      <div class="nav-separador"></div>
+      <button class="nav-item" onclick="mostrarSecao('notificacoes')">
+        🔔 Notificações
+        <span id="badge-notif" class="notif-badge escondido">0</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-rodape">
+      <div class="usuario-info" id="info-usuario">Carregando...</div>
+      <button class="btn-perigo" style="width:100%" onclick="sair()">Sair</button>
+    </div>
+  </aside>
+
+  <!-- Conteúdo -->
+  <main class="conteudo">
+
+    <!-- ==================== PAINEL ==================== -->
+    <section id="secao-painel">
+      <h1 class="pagina-titulo">Olá! 👋</h1>
+      <p class="pagina-subtitulo">Acompanhe abaixo as questões aguardando sua avaliação.</p>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:16px; margin-bottom:24px">
+        <div class="card" style="text-align:center">
+          <div style="font-size:28px; font-weight:700; color:#7C3AED" id="total-pendentes">—</div>
+          <div style="font-size:13px; color:#64748B; margin-top:4px">Aguardando avaliação</div>
+        </div>
+        <div class="card" style="text-align:center">
+          <div style="font-size:28px; font-weight:700; color:#16A34A" id="total-avaliadas">—</div>
+          <div style="font-size:13px; color:#64748B; margin-top:4px">Aprovadas por mim</div>
+        </div>
+        <div class="card" style="text-align:center">
+          <div style="font-size:28px; font-weight:700; color:#D97706" id="total-devolvidas">—</div>
+          <div style="font-size:13px; color:#64748B; margin-top:4px">Devolvidas para correção</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-titulo">⏳ Questões pendentes de avaliação</div>
+        <div id="lista-pendentes">
+          <p style="color:#94A3B8; font-size:14px">Carregando...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FILA DE AVALIAÇÃO ==================== -->
+    <section id="secao-fila" class="escondido">
+      <h1 class="pagina-titulo">Fila de avaliação</h1>
+      <p class="pagina-subtitulo">Questões dos cursos em que você é avaliador.</p>
+
+      <div class="card">
+        <div class="tabela-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Curso</th>
+                <th>Criador</th>
+                <th>Tipo</th>
+                <th>Dificuldade</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-fila">
+              <tr><td colspan="7" style="text-align:center; color:#94A3B8; padding:24px">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NOTIFICAÇÕES ==================== -->
+    <section id="secao-notificacoes" class="escondido">
+      <h1 class="pagina-titulo">Notificações</h1>
+      <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
+    </section>
+
+  </main>
+</div>
+
+<!-- Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase-config.js"></script>
+<script src="../js/guard.js"></script>
+<script src="../js/avaliador.js"></script>
+
+</body>
+</html>
