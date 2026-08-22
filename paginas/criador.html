@@ -278,7 +278,11 @@
     <!-- NOTIFICAÇÕES -->
     <section id="secao-notificacoes" class="escondido">
       <h1 class="pagina-titulo">Notificações</h1>
-      <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
+      <p class="pagina-subtitulo">Seus alertas e avisos do sistema.</p>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+        <button class="btn-secundario" style="font-size:13px" onclick="marcarTodasLidas()">Marcar todas como lidas</button>
+      </div>
+      <div id="lista-notificacoes"></div>
     </section>
 
   </main>
@@ -288,6 +292,7 @@
 <script src="../supabase-config.js"></script>
 <script src="../js/guard.js"></script>
 <script src="../js/questoes.js"></script>
+<script src="../js/notificacoes.js"></script>
 <script>
   function mostrarSecao(secao) {
     document.querySelectorAll('main section').forEach(s => s.classList.add('escondido'));
@@ -397,6 +402,7 @@
     setTimeout(() => {
       carregarPainel();
       renderizarAlternativas();
+      iniciarPollingNotificacoes();
     }, 600);
   });
 </script>
