@@ -9,93 +9,165 @@
 <body>
 
 <div class="layout">
-
-  <!-- Sidebar -->
   <aside class="sidebar">
     <div class="sidebar-logo">
       <h2>Banco de Questões</h2>
       <span>Professor Avaliador</span>
     </div>
-
     <nav class="sidebar-nav">
-      <button class="nav-item ativo" onclick="mostrarSecao('painel')">
-        🏠 Painel
-      </button>
-      <button class="nav-item" onclick="mostrarSecao('fila')">
-        📋 Fila de avaliação
-      </button>
+      <button class="nav-item ativo" onclick="mostrarSecao('painel')">🏠 Painel</button>
+      <button class="nav-item" onclick="mostrarSecao('fila')">📋 Fila de avaliação</button>
       <div class="nav-separador"></div>
       <button class="nav-item" onclick="mostrarSecao('notificacoes')">
         🔔 Notificações
         <span id="badge-notif" class="notif-badge escondido">0</span>
       </button>
     </nav>
-
     <div class="sidebar-rodape">
       <div class="usuario-info" id="info-usuario">Carregando...</div>
       <button class="btn-perigo" style="width:100%" onclick="sair()">Sair</button>
     </div>
   </aside>
 
-  <!-- Conteúdo -->
   <main class="conteudo">
 
-    <!-- ==================== PAINEL ==================== -->
+    <!-- PAINEL -->
     <section id="secao-painel">
       <h1 class="pagina-titulo">Olá! 👋</h1>
-      <p class="pagina-subtitulo">Acompanhe abaixo as questões aguardando sua avaliação.</p>
-
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:16px; margin-bottom:24px">
+      <p class="pagina-subtitulo">Questões aguardando sua avaliação.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px">
         <div class="card" style="text-align:center">
-          <div style="font-size:28px; font-weight:700; color:#7C3AED" id="total-pendentes">—</div>
-          <div style="font-size:13px; color:#64748B; margin-top:4px">Aguardando avaliação</div>
+          <div style="font-size:28px;font-weight:700;color:#7C3AED" id="total-pendentes">—</div>
+          <div style="font-size:13px;color:#64748B;margin-top:4px">Aguardando avaliação</div>
         </div>
         <div class="card" style="text-align:center">
-          <div style="font-size:28px; font-weight:700; color:#16A34A" id="total-avaliadas">—</div>
-          <div style="font-size:13px; color:#64748B; margin-top:4px">Aprovadas por mim</div>
+          <div style="font-size:28px;font-weight:700;color:#16A34A" id="total-avaliadas">—</div>
+          <div style="font-size:13px;color:#64748B;margin-top:4px">Aprovadas por mim</div>
         </div>
         <div class="card" style="text-align:center">
-          <div style="font-size:28px; font-weight:700; color:#D97706" id="total-devolvidas">—</div>
-          <div style="font-size:13px; color:#64748B; margin-top:4px">Devolvidas para correção</div>
+          <div style="font-size:28px;font-weight:700;color:#D97706" id="total-devolvidas">—</div>
+          <div style="font-size:13px;color:#64748B;margin-top:4px">Devolvidas para correção</div>
         </div>
       </div>
-
       <div class="card">
-        <div class="card-titulo">⏳ Questões pendentes de avaliação</div>
-        <div id="lista-pendentes">
-          <p style="color:#94A3B8; font-size:14px">Carregando...</p>
-        </div>
+        <div class="card-titulo">⏳ Questões pendentes</div>
+        <div id="lista-pendentes"><p style="color:#94A3B8;font-size:14px">Carregando...</p></div>
       </div>
     </section>
 
-    <!-- ==================== FILA DE AVALIAÇÃO ==================== -->
+    <!-- FILA DE AVALIAÇÃO -->
     <section id="secao-fila" class="escondido">
       <h1 class="pagina-titulo">Fila de avaliação</h1>
-      <p class="pagina-subtitulo">Questões dos cursos em que você é avaliador.</p>
-
+      <p class="pagina-subtitulo">Questões disponíveis nos cursos em que você é avaliador.</p>
       <div class="card">
         <div class="tabela-wrapper">
           <table>
             <thead>
-              <tr>
-                <th>Código</th>
-                <th>Curso</th>
-                <th>Criador</th>
-                <th>Tipo</th>
-                <th>Dificuldade</th>
-                <th>Status</th>
-                <th>Ações</th>
-              </tr>
+              <tr><th>Código</th><th>Curso</th><th>Criador</th><th>Tipo</th><th>Dificuldade</th><th>Status</th><th>Ações</th></tr>
             </thead>
             <tbody id="tabela-fila">
-              <tr><td colspan="7" style="text-align:center; color:#94A3B8; padding:24px">Carregando...</td></tr>
+              <tr><td colspan="7" style="text-align:center;color:#94A3B8;padding:24px">Carregando...</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ==================== NOTIFICAÇÕES ==================== -->
+    <!-- VISUALIZAÇÃO / AVALIAÇÃO DE QUESTÃO -->
+    <section id="secao-avaliacao-questao" class="escondido">
+
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+        <button class="btn-icone" onclick="voltarParaFila()" title="Voltar">← Voltar</button>
+        <h1 class="pagina-titulo" style="margin-bottom:0">Avaliar questão</h1>
+      </div>
+
+      <!-- Cabeçalho da questão -->
+      <div class="card" style="margin-bottom:16px">
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+          <span id="aval-codigo" style="font-family:monospace;background:#F1F5F9;padding:4px 10px;border-radius:6px;font-size:14px;color:#475569;font-weight:600"></span>
+          <span id="aval-tipo" style="font-size:13px;color:#64748B"></span>
+          <span id="aval-dificuldade" style="font-size:13px"></span>
+        </div>
+        <div style="font-size:13px;color:#64748B;margin-bottom:4px">
+          <strong>Criador:</strong> <span id="aval-criador"></span>
+        </div>
+        <div style="font-size:13px;color:#64748B;margin-bottom:4px">
+          <strong>Estrutura:</strong> <span id="aval-curso"></span>
+        </div>
+        <div style="font-size:13px;color:#64748B">
+          <strong>Habilidade:</strong> <span id="aval-habilidade"></span>
+        </div>
+      </div>
+
+      <!-- Enunciado -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-titulo">📄 Enunciado</div>
+        <p id="aval-enunciado" style="font-size:15px;line-height:1.7;white-space:pre-wrap"></p>
+      </div>
+
+      <!-- Conteúdo (alternativas, gabarito, etc.) -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-titulo">💡 Conteúdo</div>
+        <div id="aval-conteudo"></div>
+      </div>
+
+      <!-- Histórico -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-titulo">🕓 Histórico</div>
+        <div id="aval-historico"></div>
+      </div>
+
+      <!-- Botões de ação -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-titulo">⚖️ Ação do avaliador</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn-primario" style="width:auto;background:#16A34A" onclick="abrirAcaoAvaliador('aprovar')">✅ Aprovar</button>
+          <button class="btn-secundario" onclick="abrirAcaoAvaliador('editar')">✏️ Editar e aprovar</button>
+          <button class="btn-secundario" onclick="abrirAcaoAvaliador('devolver')">↩️ Devolver para correção</button>
+          <button class="btn-perigo" onclick="abrirAcaoAvaliador('descartar')">🗑️ Descartar</button>
+        </div>
+      </div>
+
+      <!-- Painel de confirmação da ação -->
+      <div id="painel-acao-avaliador" class="card escondido" style="border-color:#2563EB">
+        <input type="hidden" id="acao-avaliador-tipo" />
+        <div class="card-titulo" id="acao-avaliador-titulo"></div>
+
+        <!-- Edição pelo avaliador -->
+        <div id="secao-edicao-avaliador" class="escondido">
+          <div class="campo">
+            <label>Enunciado</label>
+            <textarea id="aval-edit-enunciado" style="min-height:100px"></textarea>
+          </div>
+          <div class="campo">
+            <label>Dificuldade</label>
+            <select id="aval-edit-dificuldade">
+              <option value="facil">Fácil</option>
+              <option value="medio">Médio</option>
+              <option value="dificil">Difícil</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label id="aval-edit-conteudo-label">Conteúdo</label>
+            <textarea id="aval-edit-conteudo" style="min-height:120px;font-family:monospace;font-size:13px"></textarea>
+          </div>
+        </div>
+
+        <!-- Comentário -->
+        <div class="campo" id="campo-comentario-avaliador">
+          <label id="label-comentario-avaliador">Comentário</label>
+          <textarea id="comentario-avaliador" placeholder="Digite seu comentário..." style="min-height:80px"></textarea>
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end">
+          <button class="btn-secundario" onclick="fecharAcaoAvaliador()">Cancelar</button>
+          <button class="btn-primario" style="width:auto" id="btn-confirmar-acao" onclick="confirmarAcaoAvaliador()">Confirmar</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- NOTIFICAÇÕES -->
     <section id="secao-notificacoes" class="escondido">
       <h1 class="pagina-titulo">Notificações</h1>
       <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
@@ -104,11 +176,124 @@
   </main>
 </div>
 
-<!-- Supabase SDK -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-config.js"></script>
 <script src="../js/guard.js"></script>
-<script src="../js/avaliador.js"></script>
+<script src="../js/avaliacao.js"></script>
+<script>
+  function mostrarSecao(secao) {
+    document.querySelectorAll('main section').forEach(s => s.classList.add('escondido'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('ativo'));
+    document.getElementById('secao-' + secao).classList.remove('escondido');
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      if (btn.getAttribute('onclick')?.includes(secao)) btn.classList.add('ativo');
+    });
+    if (secao === 'painel') carregarPainel();
+    if (secao === 'fila') carregarFila();
+  }
+
+  async function carregarPainel() {
+    const uid = window.usuarioLogado?.id;
+    if (!uid) return;
+
+    const { data: designacoes } = await db
+      .from('designacoes').select('curso_id').eq('usuario_id', uid).eq('papel', 'avaliador');
+    const cursoIds = (designacoes || []).map(d => d.curso_id);
+
+    if (cursoIds.length === 0) {
+      document.getElementById('total-pendentes').textContent = 0;
+      document.getElementById('total-avaliadas').textContent = 0;
+      document.getElementById('total-devolvidas').textContent = 0;
+      document.getElementById('lista-pendentes').innerHTML = '<p style="color:#94A3B8;font-size:14px">Você não está designado como avaliador em nenhum curso.</p>';
+      return;
+    }
+
+    const { data: pendentes } = await db.from('questoes')
+      .select('*, cursos(nome,sigla), usuarios!criador_id(nome)')
+      .in('curso_id', cursoIds).eq('status', 'aguardando_avaliacao')
+      .order('criado_em', { ascending: true });
+
+    document.getElementById('total-pendentes').textContent = pendentes?.length ?? 0;
+
+    const { data: avaliadas } = await db.from('questoes').select('id')
+      .in('curso_id', cursoIds).eq('avaliador_id', uid).eq('status', 'aprovada');
+    document.getElementById('total-avaliadas').textContent = avaliadas?.length ?? 0;
+
+    const { data: devolvidas } = await db.from('questoes').select('id')
+      .in('curso_id', cursoIds).eq('avaliador_id', uid).eq('status', 'em_correcao');
+    document.getElementById('total-devolvidas').textContent = devolvidas?.length ?? 0;
+
+    const lista = document.getElementById('lista-pendentes');
+    if (!pendentes || pendentes.length === 0) {
+      lista.innerHTML = '<p style="color:#94A3B8;font-size:14px">Nenhuma questão pendente. ✅</p>';
+      return;
+    }
+
+    lista.innerHTML = pendentes.slice(0, 5).map(q => `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--cor-borda);flex-wrap:wrap">
+        <div>
+          <code style="font-size:12px;background:#F1F5F9;padding:2px 6px;border-radius:4px">${q.codigo || '—'}</code>
+          <span style="font-size:13px;color:#64748B;margin-left:8px">${q.cursos?.nome}</span>
+          <div style="font-size:12px;color:#94A3B8;margin-top:2px">Criador: ${q.usuarios?.nome || '—'}</div>
+        </div>
+        <button class="btn-secundario" style="font-size:13px;padding:6px 14px" onclick="avaliarQuestao('${q.id}')">Avaliar →</button>
+      </div>`).join('') +
+      (pendentes.length > 5 ? `<p style="text-align:center;margin-top:12px;font-size:13px;color:#64748B">
+        E mais ${pendentes.length - 5} questão(ões).
+        <button onclick="mostrarSecao('fila')" style="background:none;border:none;color:#2563EB;cursor:pointer;font-size:13px;font-weight:600">Ver todas →</button>
+      </p>` : '');
+  }
+
+  async function carregarFila() {
+    const uid = window.usuarioLogado?.id;
+    const tbody = document.getElementById('tabela-fila');
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#94A3B8;padding:24px">Carregando...</td></tr>';
+
+    const { data: designacoes } = await db
+      .from('designacoes').select('curso_id').eq('usuario_id', uid).eq('papel', 'avaliador');
+    const cursoIds = (designacoes || []).map(d => d.curso_id);
+
+    if (cursoIds.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#94A3B8;padding:24px">Você não está designado como avaliador em nenhum curso.</td></tr>';
+      return;
+    }
+
+    const { data: questoes } = await db.from('questoes')
+      .select('*, cursos(nome), usuarios!criador_id(nome)')
+      .in('curso_id', cursoIds)
+      .in('status', ['aguardando_avaliacao', 'em_correcao'])
+      .order('criado_em', { ascending: true });
+
+    if (!questoes || questoes.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#94A3B8;padding:24px">Nenhuma questão na fila.</td></tr>';
+      return;
+    }
+
+    const tipoLabel = { multipla_escolha:'Múlt. escolha', verdadeiro_falso:'V/F', dissertativa:'Dissertativa', preenchimento_lacunas:'Lacunas' };
+    const difLabel  = { facil:'<span class="badge badge-ativo">Fácil</span>', medio:'<span class="badge badge-coord">Médio</span>', dificil:'<span class="badge badge-criador">Difícil</span>' };
+    const statusLabel = {
+      aguardando_avaliacao: '<span class="badge badge-coord">Aguard. avaliação</span>',
+      em_correcao: '<span class="badge badge-criador">Em correção</span>',
+    };
+
+    tbody.innerHTML = questoes.map(q => `
+      <tr>
+        <td><code style="font-size:12px;background:#F1F5F9;padding:2px 6px;border-radius:4px">${q.codigo || '—'}</code></td>
+        <td>${q.cursos?.nome || '—'}</td>
+        <td style="font-size:13px;color:#64748B">${q.usuarios?.nome || '—'}</td>
+        <td style="font-size:13px">${tipoLabel[q.tipo] || q.tipo}</td>
+        <td>${difLabel[q.dificuldade] || '—'}</td>
+        <td>${statusLabel[q.status] || q.status}</td>
+        <td>
+          <button class="btn-secundario" style="font-size:13px;padding:6px 12px" onclick="avaliarQuestao('${q.id}')">Avaliar →</button>
+        </td>
+      </tr>`).join('');
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(carregarPainel, 600);
+  });
+</script>
 
 </body>
 </html>
