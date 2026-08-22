@@ -242,13 +242,85 @@
     <!-- QUESTÕES -->
     <section id="secao-questoes" class="escondido">
       <h1 class="pagina-titulo">Questões</h1>
-      <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
+      <p class="pagina-subtitulo">Visão geral de todas as questões do sistema.</p>
+
+      <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+        <select id="filtro-coord-curso" onchange="carregarQuestoesCoord()"
+          style="padding:8px 12px;border:1.5px solid #E2E8F0;border-radius:8px;font-size:14px;font-family:inherit">
+          <option value="">Todos os cursos</option>
+        </select>
+        <select id="filtro-coord-status" onchange="carregarQuestoesCoord()"
+          style="padding:8px 12px;border:1.5px solid #E2E8F0;border-radius:8px;font-size:14px;font-family:inherit">
+          <option value="">Todos os status</option>
+          <option value="rascunho">Rascunho</option>
+          <option value="aguardando_avaliacao">Aguardando avaliação</option>
+          <option value="em_correcao">Em correção</option>
+          <option value="aprovada">Aprovada</option>
+          <option value="descartada">Descartada</option>
+          <option value="encerrada">Encerrada</option>
+        </select>
+      </div>
+
+      <div id="card-palavra-final" class="escondido">
+        <div class="card" style="border-color:#FCA5A5;margin-bottom:20px">
+          <div class="card-titulo" style="color:#DC2626">Questões aguardando palavra final</div>
+          <div id="lista-palavra-final"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tabela-wrapper">
+          <table>
+            <thead>
+              <tr><th>Código</th><th>Curso</th><th>Criador</th><th>Tipo</th><th>Dificuldade</th><th>Status</th><th>Ações</th></tr>
+            </thead>
+            <tbody id="tabela-questoes-coord">
+              <tr><td colspan="7" style="text-align:center;color:#94A3B8;padding:24px">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="painel-detalhe-questao" class="escondido">
+        <div class="card" style="margin-top:20px;border-color:#2563EB">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+            <button class="btn-icone" onclick="fecharDetalheQuestao()">Voltar</button>
+            <h2 style="font-size:16px;font-weight:600;margin:0" id="detalhe-codigo"></h2>
+          </div>
+          <div style="font-size:13px;color:#64748B;margin-bottom:8px"><strong>Criador:</strong> <span id="detalhe-criador"></span></div>
+          <div style="font-size:13px;color:#64748B;margin-bottom:16px"><strong>Estrutura:</strong> <span id="detalhe-estrutura"></span></div>
+          <div class="card" style="background:var(--cor-fundo);margin-bottom:12px">
+            <div class="card-titulo" style="font-size:13px">Enunciado</div>
+            <p id="detalhe-enunciado" style="font-size:14px;line-height:1.7;white-space:pre-wrap;margin:0"></p>
+          </div>
+          <div class="card" style="background:var(--cor-fundo);margin-bottom:16px">
+            <div class="card-titulo" style="font-size:13px">Histórico</div>
+            <div id="detalhe-historico"></div>
+          </div>
+          <div id="acoes-palavra-final">
+            <div class="card-titulo" style="color:#DC2626;margin-bottom:12px">Sua palavra final</div>
+            <div class="campo">
+              <label>Comentário (opcional)</label>
+              <textarea id="coord-comentario" placeholder="Justifique sua decisão..." style="min-height:80px"></textarea>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn-primario" style="width:auto;background:#16A34A" onclick="palavraFinal('aprovar')">Aprovar assim mesmo</button>
+              <button class="btn-secundario" onclick="palavraFinal('nova')">Solicitar nova questão</button>
+              <button class="btn-perigo" onclick="palavraFinal('encerrar')">Encerrar sem substituição</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- NOTIFICAÇÕES -->
     <section id="secao-notificacoes" class="escondido">
       <h1 class="pagina-titulo">Notificações</h1>
-      <p class="pagina-subtitulo">Esta seção será implementada na próxima etapa.</p>
+      <p class="pagina-subtitulo">Seus alertas e avisos do sistema.</p>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+        <button class="btn-secundario" style="font-size:13px" onclick="marcarTodasLidas()">Marcar todas como lidas</button>
+      </div>
+      <div id="lista-notificacoes"></div>
     </section>
 
   </main>
@@ -424,6 +496,8 @@
 <script src="../js/usuarios.js"></script>
 <script src="../js/cursos.js"></script>
 <script src="../js/designacoes.js"></script>
+<script src="../js/notificacoes.js"></script>
+<script src="../js/questoes-coord.js"></script>
 <script>
   function mostrarSecao(secao) {
     document.querySelectorAll('main section').forEach(s => s.classList.add('escondido'));
@@ -435,9 +509,14 @@
     if (secao === 'usuarios') carregarUsuarios();
     if (secao === 'cursos') iniciarModuloCursos();
     if (secao === 'designacoes') iniciarModuloDesignacoes();
+    if (secao === 'questoes') iniciarModuloQuestoesCoord();
+    if (secao === 'notificacoes') carregarNotificacoes();
   }
   window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(carregarUsuarios, 600);
+    setTimeout(() => {
+      carregarUsuarios();
+      iniciarPollingNotificacoes();
+    }, 600);
   });
 </script>
 
