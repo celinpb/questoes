@@ -488,3 +488,23 @@ tbody tr:hover { background: var(--cor-fundo); }
 
   .modal { padding: 20px; }
 }
+
+/* ============================================================
+   NOTIFICAÇÕES
+   ============================================================ */
+.item-notificacao {
+  padding: 14px;
+  border-radius: var(--raio);
+  border: 1px solid var(--cor-borda);
+  margin-bottom: 8px;
+  background: var(--cor-branco);
+  transition: background 0.15s;
+}
+
+.item-notificacao.nao-lida {
+  background: var(--cor-primaria-leve);
+  border-color: #BFDBFE;
+}
+
+.item-notificacao:hover { background: var(--cor-fundo); }
+.item-notificacao.nao-lida:hover { background: #DBEAFE; }
